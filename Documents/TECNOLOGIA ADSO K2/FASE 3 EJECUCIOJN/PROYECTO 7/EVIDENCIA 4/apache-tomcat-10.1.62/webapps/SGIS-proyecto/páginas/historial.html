@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Inspecciones — SGIS</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <style>
+        .busqueda { background: white; padding: 20px; border-radius: 8px; margin-bottom: 25px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        .filtros { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        label { font-weight: 600; font-size: 14px; color: #2c3e50; }
+        input, select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 4px; }
+        table { width: 100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        th { background-color: #2c3e50; color: white; padding: 12px; text-align: left; font-size: 14px; }
+        td { padding: 12px; border-bottom: 1px solid #eee; font-size: 14px; }
+        tr:hover { background-color: #f9f9f9; }
+        .riesgo { padding: 4px 10px; border-radius: 12px; color: white; font-weight: bold; font-size: 12px; }
+        .riesgo-bajo { background: #27ae60; }
+        .riesgo-medio { background: #f39c12; }
+        .riesgo-alto { background: #e67e22; }
+        .riesgo-critico { background: #e74c3c; }
+        .btn-ver { background: #2980b9; color: white; border: none; padding: 5px 12px; border-radius: 4px; cursor: pointer; font-size: 13px; }
+        .btn-ver:hover { background: #1a5276; }
+        .sin-registros { text-align: center; padding: 40px; color: #888; font-style: italic; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📁 Historial de Inspecciones Realizadas</h1>
+    </header>
+    <nav>
+        <a href="../index.html">← Volver al Inicio</a>
+    </nav>
+    <main>
+        <!-- Buscador y Filtros -->
+        <div class="busqueda">
+            <h2 style="border: none; margin-top: 0; font-size: 18px;">🔍 Búsqueda y Filtros</h2>
+            <div class="filtros">
+                <div>
+                    <label for="numero">Número de Inspección:</label>
+                    <input type="text" id="numero" placeholder="Ej: SGIS-2026-001">
+                </div>
+                <div>
+                    <label for="area">Área Evaluada:</label>
+                    <select id="area">
+                        <option value="">— Todas las áreas —</option>
+                        <option value="produccion">Producción</option>
+                        <option value="almacen">Almacén y Bodega</option>
+                        <option value="oficinas">Oficinas Administrativas</option>
+                        <option value="mantenimiento">Mantenimiento</option>
+                        <option value="instalaciones">Instalaciones Generales</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="fechaDesde">Fecha Desde:</label>
+                    <input type="date" id="fechaDesde">
+                </div>
+                <div>
+                    <label for="fechaHasta">Fecha Hasta:</label>
+                    <input type="date" id="fechaHasta">
+                </div>
+                <div>
+                    <label for="riesgoFiltro">Nivel de Riesgo:</label>
+                    <select id="riesgoFiltro">
+                        <option value="">— Todos —</option>
+                        <option value="bajo">Bajo</option>
+                        <option value="medio">Medio</option>
+                        <option value="alto">Alto</option>
+                        <option value="critico">Crítico</option>
+                    </select>
+                </div>
+            </div>
+            <button style="margin-top: 15px; padding: 8px 20px; background: #2980b9; color: white; border: none; border-radius: 4px; cursor: pointer;">🔎 Buscar</button>
+        </div>
+
+        <!-- Tabla de Resultados -->
+        <h2>📋 Inspecciones Registradas</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>N° Inspección</th>
+                    <th>Fecha</th>
+                    <th>Área</th>
+                    <th>Inspector</th>
+                    <th>Nivel de Riesgo</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>SGIS-2026-001</td>
+                    <td>30/11/2026</td>
+                    <td>Producción</td>
+                    <td>Juan Pérez</td>
+                    <td><span class="riesgo riesgo-medio">Medio</span></td>
+                    <td><button class="btn-ver" onclick="window.location.href='informes.html'">Ver Informe</button></td>
+                </tr>
+                <tr>
+                    <td>SGIS-2026-002</td>
+                    <td>28/11/2026</td>
+                    <td>Almacén y Bodega</td>
+                    <td>María López</td>
+                    <td><span class="riesgo riesgo-alto">Alto</span></td>
+                    <td><button class="btn-ver">Ver Informe</button></td>
+                </tr>
+                <tr>
+                    <td>SGIS-2026-003</td>
+                    <td>25/11/2026</td>
+                    <td>Oficinas Administrativas</td>
+                    <td>Carlos Ruiz</td>
+                    <td><span class="riesgo riesgo-bajo">Bajo</span></td>
+                    <td><button class="btn-ver">Ver Informe</button></td>
+                </tr>
+                <tr>
+                    <td>SGIS-2026-004</td>
+                    <td>20/11/2026</td>
+                    <td>Instalaciones Generales</td>
+                    <td>Juan Pérez</td>
+                    <td><span class="riesgo riesgo-critico">Crítico</span></td>
+                    <td><button class="btn-ver">Ver Informe</button></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="margin-top: 30px; text-align: center;">
+            <a href="../index.html" class="volver">← Regresar al menú principal</a>
+        </p>
+    </main>
+</body>
+</html>

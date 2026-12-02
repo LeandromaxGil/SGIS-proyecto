@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva Inspección — SGIS</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+</head>
+<body>
+    <header>
+        <h1>📋 Nueva Inspección de Seguridad</h1>
+    </header>
+    <nav>
+        <a href="../index.html">← Volver al Inicio</a>
+    </nav>
+    
+    <main>
+        <form action="../RegistrarInspeccionServlet" method="post" enctype="multipart/form-data">
+            <h2>Formulario de Registro de Inspección</h2>
+            
+            <label for="area">Área o Departamento Evaluado:</label>
+            <select id="area" name="area" required>
+                <option value="">-- Seleccione un área --</option>
+                <option value="produccion">Área de Producción</option>
+                <option value="almacen">Almacén y Bodega</option>
+                <option value="oficinas">Oficinas Administrativas</option>
+                <option value="mantenimiento">Zona de Mantenimiento</option>
+                <option value="instalaciones">Instalaciones Generales</option>
+            </select>
+
+            <label for="fecha">Fecha de Inspección:</label>
+            <input type="date" id="fecha" name="fecha" required>
+
+            <label for="inspector">Nombre del Inspector Responsable:</label>
+            <input type="text" id="inspector" name="inspector" required>
+
+            <label for="norma">Normativa Principal a Verificar:</label>
+            <select id="norma" name="norma">
+                <option value="">-- Seleccione una norma --</option>
+                <option value="nfpa10-ntc2885">NFPA 10 / NTC 2885 — Extintores Portátiles</option>
+                <option value="iso3864-iso7010">NTC-ISO 3864 / 7010 — Señalización y Rutas de Evacuación</option>
+                <option value="nfpa70-ntc2050-retie">NFPA 70 / NTC 2050 / RETIE — Instalaciones Eléctricas</option>
+                <option value="nfpa101-ntc1700">NFPA 101 / NTC 1700 — Luces de Emergencia</option>
+                <option value="nfpa72-ntc1483">NFPA 72 / NTC 1483 — Sistemas de Detección de Incendios</option>
+                <option value="nrs10">NRS 10 Títulos J y K — Seguridad Humana y Protección contra Incendios</option>
+            </select>
+
+            <label for="observaciones">Observaciones y Hallazgos Identificados:</label>
+            <textarea id="observaciones" name="observaciones" rows="4" placeholder="Describa las condiciones observadas, cumplimientos y hallazgos..."></textarea>
+
+            <!-- NUEVO: Elementos a adquirir identificados en la inspección -->
+            <h3 style="margin-top: 30px; color: #2980b9; font-size: 17px;">🛒 Elementos a Adquirir Identificados</h3>
+            
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                <p style="font-weight: 600; color: #c0392b; margin-bottom: 10px;">🔥 Protección Contra Incendios — Recargas</p>
+                <label style="display: block; font-weight: normal; margin: 5px 0;">
+                    <input type="checkbox" name="elementos" value="recarga_pqs"> Recarga de extintor PQS (5-10-20-150 libras)
+                </label>
+                <label style="display: block; font-weight: normal; margin: 5px 0;">
+                    <input type="checkbox" name="elementos" value="recarga_co2"> Recarga de extintor CO₂ (5-10-15 libras)
+                </label>
+                <label style="display: block; font-weight: normal; margin: 5px 0;">
+                    <input type="checkbox" name="elementos" value="recarga_agua"> Recarga de extintor de agua (2.5 galones)
+                </label>
+                <label style="display: block; font-weight: normal; margin: 5px 0;">
+                    <input type="checkbox" name="elementos" value="recarga_tipok"> Recarga de extintor Tipo K (1.5-2.5 kilos)
+                </label>
+            </div>
+
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                <p style="font-weight: 600; color: #e67e22; margin-bottom: 10px;">🔥 Protección Contra Incendios — Equipos Nuevos</p>
+                <label style="display: block; font-weight: normal; margin: 5px 0;">
+                    <input type="checkbox" name="elementos" value="extintor_pqs"> Extintor PQS (5-10-20-150 libras)
+                </label>
+                <label style="display: block; font-weight: normal; margin: 5px 0;">
+                    <input type="checkbox" name="elementos" value="extintor_co2_carbon"> Extintor CO₂ acero al carbón (5-10-15 libras)
+                </label>
+                <label style="display: block; font-weight: normal; margin: 5px 0;">
+                    <input type="checkbox" name="elementos" value="extintor_co2_aluminio"> Extintor CO₂ acero aluminio (5-10-15 libras)
+                </label>
+                <label style="display: block; font-weight: normal; margin: 5px 0;">
+                    <input type="checkbox" name="elementos" value="extintor_agua"> Extintor agua acero (2.5 galones)
+                </label>
+                <label style="display: block; font-weight: normal; margin: 5px 0;">
+                    <input type="checkbox" name="elementos" value="extintor_tipok"> Extintor Tipo K (1.5-2.5 kilos)
+                </label>
+            </div>
+
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin: 10px 0;">
+                <p style="font-weight: 600; color: #27ae60; margin-bottom: 10px;">👤 Seguridad Humana</p>
+                <label style="display: block; font-weight: normal; margin: 5px 0;">
+                    <input type="checkbox" name="elementos" value="camilla"> Camilla plástica
+                </label>
+                <label style="display: block; font-weight: normal; margin: 5px 0;">
+                    <input type="checkbox" name="elementos" value="senal_evacuacion"> Señalización de evacuación
+                </label>
+                <label style="display: block; font-weight: normal; margin: 5px 0;">
+                    <input type="checkbox" name="elementos" value="cinta"> Cinta antideslizante
+                </label>
+                <label style="display: block; font-weight: normal; margin: 5px 0;">
+                    <input type="checkbox" name="elementos" value="senal_tijera"> Señalización de tijera
+                </label>
+            </div>
+
+            <label for="observacionesElementos">Observaciones sobre elementos requeridos:</label>
+            <textarea id="observacionesElementos" name="observacionesElementos" rows="2" placeholder="Cantidad, especificaciones adicionales, prioridad de compra..."></textarea>
+
+            <!-- Campo para subir fotos de evidencia -->
+            <label for="fotoEvidencia">📷 Fotografías de Evidencia de Hallazgos:</label>
+            <input type="file" id="fotoEvidencia" name="fotoEvidencia" accept="image/*" multiple>
+            <small style="color: #666; display: block; margin-top: 5px; font-size: 12px;">
+                Puede seleccionar una o varias fotos (formatos permitidos: JPG, PNG, JPEG)
+            </small>
+
+            <label for="riesgo">Nivel de Riesgo General Detectado:</label>
+            <select id="riesgo" name="riesgo">
+                <option value="bajo">Bajo — Sin acciones inmediatas</option>
+                <option value="medio">Medio — Plan de mejora a mediano plazo</option>
+                <option value="alto">Alto — Acciones correctivas urgentes</option>
+                <option value="critico">Crítico — Suspensión de actividades</option>
+            </select>
+
+            <button type="submit">✅ Registrar Inspección</button>
+        </form>
+        <a href="../index.html" class="volver">← Volver al inicio</a>
+    </main>
+</body>
+</html>

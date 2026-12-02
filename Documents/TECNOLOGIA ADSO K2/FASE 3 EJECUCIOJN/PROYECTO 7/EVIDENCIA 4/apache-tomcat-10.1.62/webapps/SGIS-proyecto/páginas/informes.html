@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informes y Reportes — SGIS</title>
+    <link rel="stylesheet" href="../css/estilos.css">
+    <style>
+        .informe { background: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); max-width: 900px; margin: 0 auto; }
+        .hallazgo { border: 1px solid #e0e0e0; border-radius: 6px; padding: 20px; margin: 15px 0; }
+        .norma { font-weight: bold; color: #2980b9; font-size: 16px; margin-bottom: 8px; }
+        .observacion { color: #333; margin-bottom: 10px; line-height: 1.6; }
+        .foto-evidencia { background: #f9f9f9; border: 1px dashed #ccc; padding: 15px; border-radius: 4px; color: #666; font-style: italic; text-align: center; }
+        .riesgo-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; color: white; font-weight: bold; font-size: 13px; margin-left: 10px; }
+        .riesgo-bajo { background: #27ae60; }
+        .riesgo-medio { background: #f39c12; }
+        .riesgo-alto { background: #e67e22; }
+        .riesgo-critico { background: #e74c3c; }
+        .metadatos { background: #f4f4f4; padding: 15px; border-radius: 6px; margin-bottom: 25px; }
+        .metadatos p { margin: 5px 0; }
+        .acciones { margin-top: 30px; text-align: center; }
+        button.secundario { background: #95a5a6; margin-left: 10px; }
+        button.secundario:hover { background: #7f8c8d; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>📊 Informe de Inspección — Detalle de Hallazgos</h1>
+    </header>
+    <nav>
+        <a href="../index.html">← Volver al Inicio</a>
+    </nav>
+    <main>
+        <div class="informe">
+            <h2 style="text-align: center; border: none;">📋 Informe de Inspección de Seguridad</h2>
+            
+            <!-- Datos Generales de la Inspección -->
+            <div class="metadatos">
+                <p><strong>Número de Inspección:</strong> SGIS-2026-001</p>
+                <p><strong>Área Evaluada:</strong> Producción</p>
+                <p><strong>Fecha:</strong> 30/11/2026</p>
+                <p><strong>Inspector Responsable:</strong> Juan Pérez</p>
+                <p><strong>Nivel de Riesgo General:</strong> 
+                    <span class="riesgo-badge riesgo-medio">Medio</span>
+                </p>
+            </div>
+
+            <h3 style="color: #2c3e50; border-bottom: 2px solid #ddd; padding-bottom: 10px;">📝 Detalle de Hallazgos por Norma</h3>
+
+            <!-- Hallazgo 1 -->
+            <div class="hallazgo">
+                <div class="norma">🔥 NFPA 10 / NTC 2885 — Extintores Portátiles</div>
+                <div class="observacion">
+                    <strong>Observación:</strong> Se verificó que el extintor ubicado en el área de producción se encuentra vencido. La etiqueta de recarga indica fecha de vencimiento de hace 3 meses. No se observó señalización clara que indique su ubicación.
+                </div>
+                <div class="foto-evidencia">
+                    📷 [ Foto adjunta: imagen del extintor con etiqueta vencida ]
+                    <br><small style="font-style: normal; color: #888;">Formato: JPG — 800x600 px</small>
+                </div>
+                <p style="margin-top: 10px;"><strong>Nivel de Riesgo:</strong> <span class="riesgo-badge riesgo-alto">Alto</span></p>
+            </div>
+
+            <!-- Hallazgo 2 -->
+            <div class="hallazgo">
+                <div class="norma">🚪 NTC-ISO 3864 / 7010 — Señalización y Rutas de Evacuación</div>
+                <div class="observacion">
+                    <strong>Observación:</strong> Faltan señales de salida de emergencia en el pasillo principal. Las señales existentes están parcialmente obstruidas por estanterías y no cumplen con el tamaño requerido según la norma.
+                </div>
+                <div class="foto-evidencia">
+                    📷 [ Foto adjunta: pasillo sin señalización adecuada ]
+                    <br><small style="font-style: normal; color: #888;">Formato: JPG — 800x600 px</small>
+                </div>
+                <p style="margin-top: 10px;"><strong>Nivel de Riesgo:</strong> <span class="riesgo-badge riesgo-medio">Medio</span></p>
+            </div>
+
+            <!-- Hallazgo 3 -->
+            <div class="hallazgo">
+                <div class="norma">⚡ RETIE / NTC 2050 — Instalaciones Eléctricas</div>
+                <div class="observacion">
+                    <strong>Observación:</strong> Se encontraron cables expuestos cerca de equipos de producción. No hay protección adecuada en los tableros eléctricos y algunos interruptores no están etiquetados.
+                </div>
+                <div class="foto-evidencia">
+                    📷 [ Foto adjunta: cableado expuesto cerca de maquinaria ]
+                    <br><small style="font-style: normal; color: #888;">Formato: JPG — 800x600 px</small>
+                </div>
+                <p style="margin-top: 10px;"><strong>Nivel de Riesgo:</strong> <span class="riesgo-badge riesgo-critico">Crítico</span></p>
+            </div>
+
+            <!-- Hallazgo 4 -->
+            <div class="hallazgo">
+                <div class="norma">💡 NFPA 101 / NTC 1700 — Luces de Emergencia</div>
+                <div class="observacion">
+                    <strong>Observación:</strong> La luz de emergencia ubicada en la bodega no enciende al cortar la energía. Se requiere reemplazo de la unidad completa.
+                </div>
+                <div class="foto-evidencia">
+                    📷 [ Foto adjunta: unidad de luz de emergencia revisada ]
+                    <br><small style="font-style: normal; color: #888;">Formato: JPG — 800x600 px</small>
+                </div>
+                <p style="margin-top: 10px;"><strong>Nivel de Riesgo:</strong> <span class="riesgo-badge riesgo-medio">Medio</span></p>
+            </div>
+
+            <!-- Elementos Requeridos -->
+            <h3 style="color: #2c3e50; border-bottom: 2px solid #ddd; padding-bottom: 10px; margin-top: 35px;">🛒 Elementos Requeridos en esta Inspección</h3>
+            <ul style="background: #f8f9fa; padding: 20px 30px; border-radius: 6px;">
+                <li>Recarga de extintor PQS — 10 libras</li>
+                <li>Señalización de ruta de evacuación — 4 unidades</li>
+                <li>Canalización y protección para cables expuestos</li>
+                <li>Luz de emergencia — 1 unidad</li>
+            </ul>
+
+            <!-- Botones de Acción -->
+            <div class="acciones">
+                <button onclick="window.print()">🖨️ Imprimir / Guardar como PDF</button>
+                <button class="secundario" onclick="window.location.href='../index.html'">← Volver al Inicio</button>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

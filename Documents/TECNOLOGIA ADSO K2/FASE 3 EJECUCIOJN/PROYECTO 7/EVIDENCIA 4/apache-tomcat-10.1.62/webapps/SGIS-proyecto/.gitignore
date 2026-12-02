@@ -1,0 +1,15 @@
+# Archivos compilados de Java
+*.class
+
+# Archivos temporales
+*.log
+*.jar
+
+# Carpetas de Tomcat que no necesitamos
+logs/
+temp/
+work/
+
+# Cosas de Windows que no hay que subir
+Thumbs.db
+.DS_Store
